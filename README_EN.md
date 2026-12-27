@@ -14,7 +14,7 @@
 
 > **Note**
 >
-> **HMA-OSS UID** is a personal enhanced branch maintained on top of [HMA-OSS](https://github.com/frknkrc44/HMA-OSS). It keeps the original Zygisk app-hiding capabilities and adds **scoped UID filtering**, with network features removed.
+> **HMA-OSS UID** is based on [HMA-OSS](https://github.com/frknkrc44/HMA-OSS), adding scoped UID filtering and removing network features.
 >
 > Supports **ARM64 (arm64-v8a)** and **Android 10 (API 29)** or above, and requires a working Zygisk implementation (Magisk / KernelSU / APatch, with Zygisk Next or ReZygisk).
 
@@ -22,12 +22,8 @@
 
 | Feature | Description |
 | --- | --- |
-| Scoped UID filtering | Generates UID filtering rules from each target app's HMA rule set, so app list hiding and UID query hiding share one configuration. |
-| Independent switches | Global UID filtering master switch, plus per-app and default-hide-profile switches; manually disabled states are persisted. |
-| Real status feedback | The app management list separates apps with UID filtering enabled from those with it disabled, and explains the exact reason when filtering cannot be enabled. |
-| Boot recovery | Rules and switch states are restored after system boot, with background retries for service startup timing. |
+| Scoped UID filtering | Generates UID filtering rules from each target app's hiding list and republishes them when the hiding configuration changes. |
 | No network features | Network-dependent features are removed. |
-| Complete module package | A single flashable ZIP updates the Zygisk backend, manager app and migration helper together; manager configuration is preserved across signature changes. |
 
 ## Installation and usage
 
