@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">O ficheiro do backup foi danificado</string>
     <string name="home_export_failed">Exportação falhou</string>
     <string name="home_exported">Backup da configuração efetuado</string>
-    <string name="home_new_update">Nova atualização disponível: %s</string>
-    <string name="home_update">Atualização: %s</string>
     <string name="home_migrate_data_fix_button">Corrigir o problema</string>
     <string name="home_migrate_data">Migrar dados</string>
     <string name="home_migrate_data_summary">Em ambas as opções ser-lhe-á também pedido para desinstalar o HMA/HMAL. Pretende migrar os dados antigos?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Ícone do launcher</string>
     <string name="settings_disable_hooks">Desativar funções</string>
     <string name="settings_disable_hooks_summary">Pode desativar algumas das funções quando estas entram em conflito com outros módulos</string>
-    <string name="settings_enable_internet">Ativar ligação à Internet</string>
-    <string name="settings_enable_internet_summary">Este app perderá todas as funcionalidades relacionadas com a Internet quando desativar esta opção.</string>
     <string name="settings_default_config">Configuração para novos apps</string>
     <string name="settings_default_config_summary">Isto aplicará a configuração definida a todos os novos apps, mas manterá a configuração existente para novos apps caso já tenha aplicado alguma anteriormente.</string>
     <string name="settings_language">Idioma</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Forçar limpeza do ambiente de execução (root)</string>
     <string name="settings_force_clean_env_summary">Apenas se o serviço do sistema falhar ao iniciar. Caso contrário, deve clicar na opção acima.</string>
     <string name="settings_force_clean_env_toast_successful">Ambiente de execução limpo</string>
-    <string name="settings_update">Atualização</string>
-    <string name="settings_disable_update">Desativar notificação de atualização</string>
     <!-- Logging -->
     <string name="settings_logging">Registo</string>
     <string name="settings_logging_level">Nível de registo</string>

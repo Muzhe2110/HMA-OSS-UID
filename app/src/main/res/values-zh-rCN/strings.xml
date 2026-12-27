@@ -1,5 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="settings_input_method_preset_title">输入法预设显示为</string>
+    <string name="settings_input_method_preset_summary">选择启用输入法预设的应用看到的输入法，不改变实际使用的输入法。</string>
+    <string name="settings_input_method_auto">自动选择已安装的系统输入法</string>
+    <string name="settings_input_method_missing">所选输入法未安装：%1$s</string>
+    <string name="settings_input_method_saved">已保存，请重启相关应用以刷新读取结果。</string>
+    <string name="uid_filter_per_app">UID过滤</string>
+    <string name="uid_filter_per_app_single_summary">关闭目标应用再重新打开后生效</string>
+    <string name="uid_filter_per_app_bulk_summary">默认随应用隐藏一起开启（目标应用重开后生效）</string>
+    <string name="app_uid_filter_enabled_active">✅✅隐藏已启用，UID过滤也已启用</string>
+    <string name="app_uid_filter_enabled_inactive">✅❌隐藏已启用，UID过滤并未启用</string>
+    <string name="uid_filter_fail_system_app">无法开启 UID 过滤：系统应用不支持</string>
+    <string name="uid_filter_fail_shared_system">无法开启 UID 过滤：与系统或排除应用共享 UID，不支持</string>
+    <string name="uid_filter_fail_excluded">无法开启 UID 过滤：管理器与 Root 管理器不支持</string>
+    <string name="uid_filter_fail_no_targets">无法开启 UID 过滤：无有效隐藏目标</string>
+    <string name="uid_filter_fail_over_limit">无法开启 UID 过滤：超过 128 规则上限（当前 %d 个）</string>
+    <string name="uid_filter_fail_global_disabled">无法开启 UID 过滤：全局 UID 过滤总开关未开启</string>
+    <string name="uid_filter_fail_shared_opt_out">无法开启 UID 过滤：同共享 UID 的其他已启用应用关闭了 UID 过滤</string>
+    <string name="uid_filter_fail_invalid_uid">无法开启 UID 过滤：不在普通应用 UID 范围内</string>
+    <string name="uid_filter_fail_waiting_boot">无法开启 UID 过滤：系统正在完成启动，请稍后重试</string>
+    <string name="uid_filter_fail_unavailable">无法开启 UID 过滤：后端未连接或规则发布失败</string>
+    <string name="uid_filter_default_global_off_hint">已保存默认开启偏好；请在设置中同步开启 UID 过滤总开关</string>
     <string name="title_home">主页</string>
     <string name="title_logs">日志</string>
     <string name="title_settings">设置</string>
@@ -46,8 +67,6 @@
     <string name="home_import_file_damaged">备份文件已损坏</string>
     <string name="home_export_failed">导出备份文件失败</string>
     <string name="home_exported">备份完成</string>
-    <string name="home_new_update">检测到新版本： %s</string>
-    <string name="home_update">更新： %s</string>
     <string name="home_migrate_data_fix_button">一键修复</string>
     <string name="home_migrate_data">一键修复</string>
     <string name="home_migrate_data_summary">此操作将卸载其它HMA分支，在这之前，是否将其数据迁移到HMA-OSS？</string>
@@ -180,8 +199,6 @@
     <string name="settings_launcher_icon">桌面图标</string>
     <string name="settings_disable_hooks">禁用注入点</string>
     <string name="settings_disable_hooks_summary">您可以禁用部分注入点以避免与其它模块冲突</string>
-    <string name="settings_enable_internet">允许网络连接</string>
-    <string name="settings_enable_internet_summary">禁用此选项后，HMA-OSS 无法在线检查更新或使用其他联网功能</string>
     <string name="settings_default_config">默认隐藏配置</string>
     <string name="settings_default_config_summary">为新安装的应用自动套用的配置项，已有配置的应用不受影响（不会影响当前已安装的应用）</string>
     <string name="settings_language">语言</string>
@@ -200,8 +217,6 @@
     <string name="settings_force_clean_env">强制清理运行环境（Root）</string>
     <string name="settings_force_clean_env_summary">系统服务无法启动时可尝试使用此选项</string>
     <string name="settings_force_clean_env_toast_successful">运行环境清理完成！</string>
-    <string name="settings_update">更新</string>
-    <string name="settings_disable_update">禁用更新通知</string>
     <!-- Logging -->
     <string name="settings_logging">日志</string>
     <string name="settings_logging_level">日志级别</string>

@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Plik backupu jest uszkodzony</string>
     <string name="home_export_failed">Export nieudany</string>
     <string name="home_exported">Backupowanie configu</string>
-    <string name="home_new_update">Nowa aktualizacja jest dostępna: %s</string>
-    <string name="home_update">Aktualizacja: %s</string>
     <string name="home_migrate_data_fix_button">Napraw problem</string>
     <string name="home_migrate_data">Migruj dane</string>
     <string name="home_migrate_data_summary">Zostanie wyświetlony komunikat, aby odinstalować HMA/HMAL w przypadku obu opcji. Czy chcesz zmigrować stare dane z tych aplikacji?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Ikona w launcherze</string>
     <string name="settings_disable_hooks">Wyłącz hooki modułu</string>
     <string name="settings_disable_hooks_summary">Możesz wyłączyć niektóre hooki modułu, jeżeli one konfliktują z innymi modułami</string>
-    <string name="settings_enable_internet">Włącz połączenie z Internetem</string>
-    <string name="settings_enable_internet_summary">Ta aplikacja straci wszystkie internetowe i powiązane z tym funkcje, kiedy wyłączysz tę opcję.</string>
     <string name="settings_default_config">Konfiguracja dla nowych aplikacji</string>
     <string name="settings_default_config_summary">Ta opcja zastosuje zdefiniowany config dla wszystkich nowych aplikacji, ale zachowa istniejącą konfiguracje dla nowych aplikacji, jeżeli coś zostało zaaplikowane na nich wcześniej.</string>
     <string name="settings_language">Język</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Wymuś wyczyszczenie środowiska runtime (root)</string>
     <string name="settings_force_clean_env_summary">Użyj, tylko gdy usługa systemowa zalicza faila przy starcie, w przeciwnym wypadku powinieneś kliknąć opcję powyżej.</string>
     <string name="settings_force_clean_env_toast_successful">Środowisko runtime wyczyszczone</string>
-    <string name="settings_update">Aktualizacja</string>
-    <string name="settings_disable_update">Wyłącz powiadomienia o aktualizacji</string>
     <!-- Logging -->
     <string name="settings_logging">Logowanie</string>
     <string name="settings_logging_level">Poziom logowania</string>

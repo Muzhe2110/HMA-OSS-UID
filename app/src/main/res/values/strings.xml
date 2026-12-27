@@ -1,6 +1,29 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">HMA-OSS</string>
+    <string name="settings_input_method_preset_title">Input method shown by the preset</string>
+    <string name="settings_input_method_preset_summary">Choose the installed keyboard shown to apps that use the input method preset. This does not change your real keyboard.</string>
+    <string name="settings_input_method_auto">Automatically choose an installed system keyboard</string>
+    <string name="settings_input_method_missing">Selected keyboard is not installed: %1$s</string>
+    <string name="settings_input_method_saved">Saved. Restart the affected apps to refresh their view.</string>
+    <string name="uid_filter_per_app">UID filtering</string>
+    <string name="uid_filter_per_app_single_summary">Takes effect after closing and reopening the target app</string>
+    <string name="uid_filter_per_app_bulk_summary">Enabled with app hiding by default (takes effect after target restart)</string>
+    <string name="app_uid_filter_enabled_active">✅✅Hiding enabled, UID filtering enabled</string>
+    <string name="app_uid_filter_enabled_inactive">✅❌Hiding enabled, UID filtering disabled</string>
+    <string name="uid_filter_fail_system_app">Cannot enable UID filtering: system apps are not supported</string>
+    <string name="uid_filter_fail_shared_system">Cannot enable UID filtering: shared UID includes a system or excluded app</string>
+    <string name="uid_filter_fail_excluded">Cannot enable UID filtering: excluded module or root manager</string>
+    <string name="uid_filter_fail_no_targets">Cannot enable UID filtering: no valid hidden targets</string>
+    <string name="uid_filter_fail_over_limit">Cannot enable UID filtering: hidden targets (%d) exceed 128-UID limit</string>
+    <string name="uid_filter_fail_global_disabled">Cannot enable UID filtering: enable global UID filtering in Settings first</string>
+    <string name="uid_filter_fail_shared_opt_out">Cannot enable UID filtering: another enabled app on the same UID opted out</string>
+    <string name="uid_filter_fail_invalid_uid">Cannot enable UID filtering: app UID is outside user app range</string>
+    <string name="uid_filter_fail_waiting_boot">Cannot enable UID filtering: system boot is still completing</string>
+    <string name="uid_filter_fail_unavailable">Cannot enable UID filtering: backend unavailable or publish failed</string>
+    <string name="uid_filter_default_global_off_hint">Saved default preference; enable global UID filtering in Settings to take effect</string>
+    <string name="app_name" translatable="false">HMA-OSS UID</string>
+    <string name="about_version_name" translatable="false">HMA-OSS UID-7.6.1(future-085b9a09)</string>
+    <string name="compiled_by" translatable="false">由 Sylvan Developers 编译</string>
 
     <string name="title_home">Home</string>
     <string name="title_logs">Logs</string>
@@ -50,8 +73,6 @@
     <string name="home_import_file_damaged">Backup file was damaged</string>
     <string name="home_export_failed">Export failed</string>
     <string name="home_exported">Backed up config</string>
-    <string name="home_new_update">New update available: %s</string>
-    <string name="home_update">Update: %s</string>
     <string name="home_migrate_data_fix_button">Fix the issue</string>
     <string name="home_migrate_data">Migrate data</string>
     <string name="home_migrate_data_summary">You will also be prompted to uninstall HMA/HMAL in both options. Do you want to migrate the old data?</string>
@@ -196,8 +217,6 @@
     <string name="settings_launcher_icon">Launcher icon</string>
     <string name="settings_disable_hooks">Disable functions</string>
     <string name="settings_disable_hooks_summary">You can disable some of the functions when they conflict with other modules</string>
-    <string name="settings_enable_internet">Enable Internet connection</string>
-    <string name="settings_enable_internet_summary">This app will lose all of Internet-related functionality when you disabled this option.</string>
     <string name="settings_default_config">App config for new apps</string>
     <string name="settings_default_config_summary">This will apply the defined config to all of new apps but will keep the existing configuration for new apps if you applied something before.</string>
 
@@ -220,8 +239,6 @@
     <string name="settings_force_clean_env_summary">Only if system service fails to start, otherwise you should click the above option.</string>
     <string name="settings_force_clean_env_toast_successful">Runtime environment cleaned</string>
 
-    <string name="settings_update">Update</string>
-    <string name="settings_disable_update">Disable update notification</string>
 
     <!-- Logging -->
     <string name="settings_logging">Logging</string>

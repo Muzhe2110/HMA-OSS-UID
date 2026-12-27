@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">備份檔損壞</string>
     <string name="home_export_failed">導出失敗</string>
     <string name="home_exported">備份完成</string>
-    <string name="home_new_update">有新的版本更新：%s</string>
-    <string name="home_update">更新：%s</string>
     <string name="home_migrate_data_fix_button">修正問題</string>
     <string name="home_migrate_data">轉移資料</string>
     <string name="home_migrate_data_summary">無論選擇哪項，系統都會提示您解鎖/解除安裝 HMA/HMAL。您是否要轉移舊資料？</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">啟動器圖示</string>
     <string name="settings_disable_hooks">停用注入點</string>
     <string name="settings_disable_hooks_summary">當某些功能與其他模組衝突時，您可以停用它們</string>
-    <string name="settings_enable_internet">啓用互聯網連接</string>
-    <string name="settings_enable_internet_summary">如果您关闭了此选项，该应用将失去所有与互联网相关的功能</string>
     <string name="settings_default_config">新應用程式的應用程式配置</string>
     <string name="settings_default_config_summary">這將把已定義的配置套用到所有新應用程式，但如果您之前已套用過設定，將會保留新應用程式的現有配置。</string>
     <string name="settings_language">語言</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">強制清理執行環境 (root)</string>
     <string name="settings_force_clean_env_summary">只有在系統服務無法啟動的情況下使用，否則使用上一個選項</string>
     <string name="settings_force_clean_env_toast_successful">已清理執行環境</string>
-    <string name="settings_update">更新</string>
-    <string name="settings_disable_update">禁用更新通知</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

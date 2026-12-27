@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Tệp sao lưu đã bị hỏng</string>
     <string name="home_export_failed">Xuất thất bại</string>
     <string name="home_exported">Cấu hình đã được sao lưu</string>
-    <string name="home_new_update">Bản cập nhật mới khả dụng: %s</string>
-    <string name="home_update">Cập nhật: %s</string>
     <string name="home_migrate_data_fix_button">Sửa lỗi</string>
     <string name="home_migrate_data">Chuyển dữ liệu</string>
     <string name="home_migrate_data_summary">Cả hai tùy chọn đều yêu cầu gỡ HMA/HMAL. Bạn có muốn chuyển dữ liệu cũ sang không?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Biểu tượng ứng dụng</string>
     <string name="settings_disable_hooks">Tắt các tính năng</string>
     <string name="settings_disable_hooks_summary">Bạn có thể tắt bớt các tính năng khi bị xung đột với các mô-đun khác</string>
-    <string name="settings_enable_internet">Cho phép truy cập Internet</string>
-    <string name="settings_enable_internet_summary">Ứng dụng này sẽ mất tất cả chức năng liên quan đến Internet khi bạn tắt tùy chọn này.</string>
     <string name="settings_default_config">Cấu hình mặc định cho ứng dụng mới</string>
     <string name="settings_default_config_summary">Tùy chọn này sẽ áp dụng cấu hình tùy chỉnh cho tất cả các ứng dụng mới, nhưng sẽ giữ lại cấu hình hiện có cho các ứng dụng bạn đã từng thiết lập.</string>
     <string name="settings_language">Ngôn ngữ</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Buộc dọn dẹp môi trường thực thi (root)</string>
     <string name="settings_force_clean_env_summary">Chỉ chọn khi dịch vụ hệ thống không khởi động được, nếu không bạn nên nhấp vào tùy chọn ở trên.</string>
     <string name="settings_force_clean_env_toast_successful">Môi trường thực thi đã được dọn dẹp</string>
-    <string name="settings_update">Cập nhật</string>
-    <string name="settings_disable_update">Tắt thông báo</string>
     <!-- Logging -->
     <string name="settings_logging">Nhật ký</string>
     <string name="settings_logging_level">Mức độ ghi nhật ký</string>

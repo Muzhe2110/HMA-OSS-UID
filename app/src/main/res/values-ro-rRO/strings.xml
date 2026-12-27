@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Copia de rezervă a fost deteriorată</string>
     <string name="home_export_failed">Exportarea a eșuat</string>
     <string name="home_exported">Configurația a fost salvată ca și copie de rezervă</string>
-    <string name="home_new_update">O nouă actualizare disponibilă: %s</string>
-    <string name="home_update">Actualizare: %s</string>
     <string name="home_migrate_data_fix_button">Fix the issue</string>
     <string name="home_migrate_data">Migrate data</string>
     <string name="home_migrate_data_summary">You will also be prompted to uninstall HMA/HMAL in both options. Do you want to migrate the old data?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Pictogramă lansator</string>
     <string name="settings_disable_hooks">Dezactivează funcții</string>
     <string name="settings_disable_hooks_summary">Puteți dezactiva unele funcții atunci când intră în conflict cu alte module</string>
-    <string name="settings_enable_internet">Activați conexiunea la internet</string>
-    <string name="settings_enable_internet_summary">Această aplicație va pierde toate funcționalitățile.</string>
     <string name="settings_default_config">Configurație aplicație pentru aplicații noi</string>
     <string name="settings_default_config_summary">Acest lucru o să aplice configurarea definită pentru toate aplicațiile noi, dar va păstra configurația existentă pentru aplicații noi dacă ați aplicat ceva înainte.</string>
     <string name="settings_language">Limba</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Forțați curățarea mediului de execuție(superutilizator)</string>
     <string name="settings_force_clean_env_summary">Numai în cazul în care serviciul de sistem nu pornește, altfel ar trebui să dați clic pe opțiunea de mai sus.</string>
     <string name="settings_force_clean_env_toast_successful">Mediu de execuție curățat</string>
-    <string name="settings_update">Actualizare</string>
-    <string name="settings_disable_update">Dezactivează notificările de actualizare</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

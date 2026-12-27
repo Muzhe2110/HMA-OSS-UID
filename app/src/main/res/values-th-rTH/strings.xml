@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">ไฟล์สำรองข้อมูลเสียหาย</string>
     <string name="home_export_failed">ส่งออกล้มเหลว</string>
     <string name="home_exported">สำรองการตั้งค่าแล้ว</string>
-    <string name="home_new_update">มีอัปเดตใหม่: %s</string>
-    <string name="home_update">อัปเดต: %s</string>
     <string name="home_migrate_data_fix_button">แก้ไขปัญหา</string>
     <string name="home_migrate_data">ย้ายข้อมูล</string>
     <string name="home_migrate_data_summary">คุณจะได้รับแจ้งให้ถอนการติดตั้ง HMA/HMAL ในทั้งสองตัวเลือก คุณต้องการย้ายข้อมูลเก่าหรือไม่?</string>
@@ -185,8 +183,6 @@ Vold ข้อมูลแอป: %s
     <string name="settings_launcher_icon">ไอคอนตัวเรียกใช้งาน</string>
     <string name="settings_disable_hooks">ปิดใช้งานฟังก์ชัน</string>
     <string name="settings_disable_hooks_summary">คุณสามารถปิดใช้งานฟังก์ชันบางอย่างได้เมื่อฟังก์ชันเหล่านั้นขัดแย้งกับโมดูลอื่น</string>
-    <string name="settings_enable_internet">เปิดการเชื่อมต่ออินเทอร์เน็ต</string>
-    <string name="settings_enable_internet_summary">แอปนี้จะสูญเสียความสามารถทั้งหมดที่เกี่ยวข้องกับอินเทอร์เน็ต เมื่อคุณปิดใช้งานตัวเลือกนี้</string>
     <string name="settings_default_config">การตั้งค่าแอปสำหรับแอปใหม่</string>
     <string name="settings_default_config_summary">การตั้งค่านี้จะนำการตั้งค่าที่กำหนดไปใช้กับแอปใหม่ทั้งหมด แต่จะคงการตั้งค่าเดิมไว้สำหรับแอปใหม่ที่คุณเคยกำหนดการตั้งค่าไว้ก่อนหน้านี้</string>
     <string name="settings_language">ภาษา</string>
@@ -205,8 +201,6 @@ Vold ข้อมูลแอป: %s
     <string name="settings_force_clean_env">บังคับล้างสภาพแวดล้อมการทำงาน (รูท)</string>
     <string name="settings_force_clean_env_summary">ใช้เฉพาะกรณีที่ system service ไม่สามารถเริ่มทำงานได้ มิฉะนั้นควรกดตัวเลือกด้านบน</string>
     <string name="settings_force_clean_env_toast_successful">ล้างสภาพแวดล้อมการทำงานเรียบร้อยแล้ว</string>
-    <string name="settings_update">อัปเดต</string>
-    <string name="settings_disable_update">ปิดการแจ้งเตือนอัปเดต</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

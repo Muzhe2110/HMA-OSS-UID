@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">File di backup danneggiato</string>
     <string name="home_export_failed">Export fallito</string>
     <string name="home_exported">Configurazione salvata</string>
-    <string name="home_new_update">Nuovo aggiornamento disponibile: %s</string>
-    <string name="home_update">Aggiornamento: %s</string>
     <string name="home_migrate_data_fix_button">Risolvi il problema</string>
     <string name="home_migrate_data">Migra dati</string>
     <string name="home_migrate_data_summary">In entrambe le opzioni ti verrà anche chiesto di disinstallare HMA/HMAL. Vuoi migrare i vecchi dati?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Icona launcher</string>
     <string name="settings_disable_hooks">Disabilita funzioni</string>
     <string name="settings_disable_hooks_summary">È possibile disabilitare alcune funzioni quando sono in conflitto con altri moduli</string>
-    <string name="settings_enable_internet">Abilita connessione Internet</string>
-    <string name="settings_enable_internet_summary">Questa app perderà tutte le funzionalità relative a Internet quando hai disabilitato questa opzione.</string>
     <string name="settings_default_config">Configurazione app per nuove app</string>
     <string name="settings_default_config_summary">Questa opzione applicherà la configurazione definita a tutte le nuove app, ma manterrà la configurazione esistente per le nuove app se ne hai applicata una in precedenza.</string>
     <string name="settings_language">Lingua</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Forza pulizia ambiente runtime (root)</string>
     <string name="settings_force_clean_env_summary">Solo se il servizio di sistema non riesce ad avviarsi, altrimenti devi cliccare l\'opzione sopra.</string>
     <string name="settings_force_clean_env_toast_successful">Ambiente runtime pulito</string>
-    <string name="settings_update">Aggiorna</string>
-    <string name="settings_disable_update">Disabilita notifiche di aggiornamento</string>
     <!-- Logging -->
     <string name="settings_logging">Registrazione log</string>
     <string name="settings_logging_level">Livello registrazione log</string>

@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">مِلف النسخة الاحتياطية متضرر</string>
     <string name="home_export_failed">فشل التصدير</string>
     <string name="home_exported">تم النسخ الاحتياطي للإعدادات</string>
-    <string name="home_new_update">تحديث جديد متوفر: %s</string>
-    <string name="home_update">تحديث: %s</string>
     <string name="home_migrate_data_fix_button">إصلاح المشكل</string>
     <string name="home_migrate_data">نقل البيانات</string>
     <string name="home_migrate_data_summary">سيُطلب منك أيضًا إلغاء تثبيت HMA/HMAL في كلتا الحالتين. هل تريد نقل البيانات القديمة؟</string>
@@ -181,8 +179,6 @@
     <string name="settings_launcher_icon">أيقونة التطبيق</string>
     <string name="settings_disable_hooks">تعطيل الوظائف</string>
     <string name="settings_disable_hooks_summary">يمكنك تعطيل بعض الوظائف عندما تتعارض مع وحدات أخرى</string>
-    <string name="settings_enable_internet">تفعيل الوصول إلى الإنترنت</string>
-    <string name="settings_enable_internet_summary">سيفقد هذا التطبيق جميع وظائفه المتعلقة بالإنترنت عند تعطيل هذا الخيار.</string>
     <string name="settings_default_config">إعدادات للتطبيقات الجديدة</string>
     <string name="settings_default_config_summary">هذا سيطبق التكوين المحدد على جميع التطبيقات الجديدة ولكن سيبقي التكوين الحالي للتطبيقات الجديدة إذا قمت بتطبيق شيء من قبل.</string>
     <string name="settings_language">اللغة</string>
@@ -201,8 +197,6 @@
     <string name="settings_force_clean_env">إجبار تنظيف بيئة العمل (روت)</string>
     <string name="settings_force_clean_env_summary">فقط إذا فشلت خدمة النظام في البَدْء، وإلا يجب عليك أن تضغط على الخِيار أعلاه.</string>
     <string name="settings_force_clean_env_toast_successful">تم تنظيف بيئة التشغيل</string>
-    <string name="settings_update">تحديث</string>
-    <string name="settings_disable_update">إيقاف إشعارات التحديث</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Sicherungsdatei wurde beschädigt</string>
     <string name="home_export_failed">Export fehlgeschlagen</string>
     <string name="home_exported">Konfiguration gesichert</string>
-    <string name="home_new_update">Neue Aktualisierung verfügbar: %s</string>
-    <string name="home_update">Aktualisierung: %s</string>
     <string name="home_migrate_data_fix_button">Problem beheben</string>
     <string name="home_migrate_data">Daten zusammenführen</string>
     <string name="home_migrate_data_summary">Sie werden außerdem aufgefordert, HMA/HMAL in beiden Optionen zu deinstallieren. Möchten Sie die alten Daten migrieren?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Startbildschirm Symbol</string>
     <string name="settings_disable_hooks">Funktionen deaktivieren</string>
     <string name="settings_disable_hooks_summary">Sie können einige Funktionen deaktivieren, wenn sie mit anderen Modulen kollidieren</string>
-    <string name="settings_enable_internet">Internetverbindung aktivieren</string>
-    <string name="settings_enable_internet_summary">Diese App verliert alle Internetfunktionen, wenn Sie diese Option deaktiviert haben.</string>
     <string name="settings_default_config">App-Einstellungen für neue Apps</string>
     <string name="settings_default_config_summary">Dies wird die definierte Konfiguration auf alle neuen Apps anwenden, aber die bestehende Konfiguration für neue Apps wird beibehalten, wenn Sie etwas zuvor angewendet haben.</string>
     <string name="settings_language">Sprache</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Reinigung der Laufzeitumgebung erzwingen (Root)</string>
     <string name="settings_force_clean_env_summary">Nur wenn der Systemdienst nicht startet, ansonsten sollten Sie auf die obige Option klicken.</string>
     <string name="settings_force_clean_env_toast_successful">Laufzeitumgebung gelöscht</string>
-    <string name="settings_update">Aktualisierung</string>
-    <string name="settings_disable_update">Updatebenachrichtigung deaktivieren</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

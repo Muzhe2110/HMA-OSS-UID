@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Το αντίγραφο ασφαλείας είναι καταστραμμένο</string>
     <string name="home_export_failed">Αποτυχία εξαγωγής</string>
     <string name="home_exported">Το αντίγραφο διαμόρφωσης αποθηκεύτηκε</string>
-    <string name="home_new_update">Νέα ενημέρωση διαθέσιμη: %s</string>
-    <string name="home_update">Ενημέρωση: %s</string>
     <string name="home_migrate_data_fix_button">Διόρθωση προβλήματος</string>
     <string name="home_migrate_data">Μεταφορά δεδομένων</string>
     <string name="home_migrate_data_summary">Θα σας ζητηθεί επίσης να απεγκαταστήσετε HMA/HMAL και στις δύο επιλογές. Θέλετε να μεταφέρετε τα παλιά δεδομένα;</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Εικονίδιο εκκίνησης</string>
     <string name="settings_disable_hooks">Απενεργοποίηση λειτουργιών</string>
     <string name="settings_disable_hooks_summary">Μπορείτε να απενεργοποιήσετε ορισμένες από τις λειτουργίες όταν έρχονται σε διένεξη με άλλες ενότητες</string>
-    <string name="settings_enable_internet">Ενεργοποίηση σύνδεσης στο Διαδίκτυο</string>
-    <string name="settings_enable_internet_summary">Αυτή η εφαρμογή θα χάσει όλες τις λειτουργίες που σχετίζονται με το Διαδίκτυο όταν απενεργοποιήσετε αυτήν την επιλογή.</string>
     <string name="settings_default_config">Διαμόρφωση εφαρμογής για νέες εφαρμογές</string>
     <string name="settings_default_config_summary">Αυτό θα εφαρμόσει την καθορισμένη διαμόρφωση σε όλες τις νέες εφαρμογές, αλλά θα διατηρήσει την υπάρχουσα διαμόρφωση για τις νέες εφαρμογές, εάν έχετε εφαρμόσει κάτι πριν.</string>
     <string name="settings_language">Γλώσσα</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Επιβολή εκκαθάρισης περιβάλλοντος εκτέλεσης (root)</string>
     <string name="settings_force_clean_env_summary">Μόνο εάν η υπηρεσία συστήματος δεν εκκινηθεί, διαφορετικά θα πρέπει να κάνετε κλικ στην παραπάνω επιλογή.</string>
     <string name="settings_force_clean_env_toast_successful">Το περιβάλλον εκτέλεσης εκκαθαρίστηκε</string>
-    <string name="settings_update">Ενημέρωση</string>
-    <string name="settings_disable_update">Απενεργοποίηση ειδοποίησης ενημέρωσης</string>
     <!-- Logging -->
     <string name="settings_logging">Καταγραφή</string>
     <string name="settings_logging_level">Επίπεδο καταγραφής</string>

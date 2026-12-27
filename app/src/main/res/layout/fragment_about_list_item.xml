@@ -40,18 +40,6 @@
     <ImageButton
         android:background="?attr/selectableItemBackgroundBorderless"
         android:padding="@dimen/item_padding_mini2x"
-        android:id="@+id/about_donate"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="@dimen/item_padding_mini2x"
-        android:layout_weight="0"
-        android:visibility="gone"
-        android:src="@drawable/volunteer_activism_24px"
-        android:importantForAccessibility="no" />
-
-    <ImageButton
-        android:background="?attr/selectableItemBackgroundBorderless"
-        android:padding="@dimen/item_padding_mini2x"
         android:id="@+id/about_info"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

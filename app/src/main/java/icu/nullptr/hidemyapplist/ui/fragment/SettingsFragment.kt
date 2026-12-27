@@ -1,10 +1,15 @@
 package icu.nullptr.hidemyapplist.ui.fragment
 
 import android.content.Intent
+import android.content.Context
+import android.content.ComponentName
 import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.text.TextUtils
 import android.view.View
+import android.view.inputmethod.InputMethodInfo
+import android.view.inputmethod.InputMethodManager
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.net.toUri
 import androidx.fragment.app.Fragment
@@ -23,6 +28,7 @@ import dev.androidbroadcast.vbpd.viewBinding
 import icu.nullptr.hidemyapplist.MyApp.Companion.hmaApp
 import icu.nullptr.hidemyapplist.common.Constants
 import icu.nullptr.hidemyapplist.common.JsonConfig
+import icu.nullptr.hidemyapplist.common.InputMethodSelection
 import icu.nullptr.hidemyapplist.common.OSUtils
 import icu.nullptr.hidemyapplist.common.PropertyUtils
 import icu.nullptr.hidemyapplist.data.AppConstants
@@ -44,6 +50,11 @@ import icu.nullptr.hidemyapplist.util.PackageHelper.findEnabledAppComponent
 import icu.nullptr.hidemyapplist.util.SuUtils
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
+import kotlinx.coroutines.withContext
 import org.frknkrc44.hma_oss.BuildConfig
 import org.frknkrc44.hma_oss.R
 import org.frknkrc44.hma_oss.databinding.FragmentSettingsBinding
@@ -109,8 +120,6 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), PreferenceFragmen
                 "skipSystemAppDataIsolation" -> ConfigManager.skipSystemAppDataIsolation
                 "disableActivityLaunchProtection" -> ConfigManager.disableActivityLaunchProtection
                 "forceMountData" -> ConfigManager.forceMountData
-                "enableInternet" -> PrefManager.enableInternet == Constants.ENABLE_INTERNET_ON
-                "disableUpdate" -> PrefManager.disableUpdate
                 else -> throw IllegalArgumentException("Invalid key: $key")
             }
         }
@@ -154,8 +163,6 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), PreferenceFragmen
                 "detailLog" -> ConfigManager.detailLog = value
                 "errorOnlyLog" -> ConfigManager.errorOnlyLog = value
                 "forceMountData" -> ConfigManager.forceMountData = value
-                "enableInternet" -> PrefManager.setEnableInternet(value)
-                "disableUpdate" -> PrefManager.disableUpdate = value
                 "hideIcon" -> PrefManager.hideIcon = value
                 "bypassRiskyPackageWarning" -> PrefManager.bypassRiskyPackageWarning = value
                 "disableActivityLaunchProtection" -> ConfigManager.disableActivityLaunchProtection = value
@@ -268,6 +275,106 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), PreferenceFragmen
     }
 
     class SettingsPreferenceFragment : EdgeToEdgePreferenceFragment() {
+        private var uidChanging = false
+        private var uidStatusJob: Job? = null
+
+        private fun installedInputMethods(): List<InputMethodInfo> = runCatching {
+            (requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+                .inputMethodList.sortedBy { it.id }
+        }.getOrDefault(emptyList())
+
+        private fun configureInputMethodPreset() {
+            val pref = findPreference<Preference>("inputMethodPreset") ?: return
+            fun label(info: InputMethodInfo): String = runCatching {
+                info.loadLabel(requireContext().packageManager).toString()
+            }.getOrDefault(info.packageName)
+            fun refresh() {
+                val methods = installedInputMethods()
+                val stored = ConfigManager.inputMethodPresetComponent
+                val component = stored?.let(ComponentName::unflattenFromString)
+                val selected = methods.firstOrNull { it.component == component }
+                val status = if (stored != null) {
+                    selected?.let { "${label(it)} (${it.packageName})" }
+                        ?: getString(R.string.settings_input_method_missing, stored)
+                } else {
+                    val current = Settings.Secure.getString(requireContext().contentResolver, Settings.Secure.DEFAULT_INPUT_METHOD)
+                    val auto = InputMethodSelection.choose(methods, null, current)
+                    getString(R.string.settings_input_method_auto) + (auto?.let { "：${label(it)} (${it.packageName})" } ?: "")
+                }
+                pref.summary = getString(R.string.settings_input_method_preset_summary) + "\n" + status
+            }
+            refresh()
+            pref.setOnPreferenceClickListener {
+                val methods = installedInputMethods()
+                val selected = ConfigManager.inputMethodPresetComponent?.let(ComponentName::unflattenFromString)
+                val entries = arrayOf(getString(R.string.settings_input_method_auto)) +
+                    methods.map { "${label(it)}\n${it.component.flattenToShortString()}" }
+                val checked = if (selected == null) 0 else methods.indexOfFirst { it.component == selected }.let { if (it < 0) -1 else it + 1 }
+                MaterialAlertDialogBuilder(requireContext())
+                    .setTitle(R.string.settings_input_method_preset_title)
+                    .setSingleChoiceItems(entries, checked) { dialog, which ->
+                        if (ServiceClient.serviceVersion == 0) {
+                            showToast(R.string.home_xposed_service_off)
+                        } else {
+                            ConfigManager.inputMethodPresetComponent = if (which == 0) null else methods[which - 1].component.flattenToString()
+                            refresh()
+                            showToast(R.string.settings_input_method_saved)
+                        }
+                        dialog.dismiss()
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+                true
+            }
+        }
+
+        private fun configureUidFilter() {
+            val toggle = findPreference<SwitchPreferenceCompat>("uidFilterSwitch") ?: return
+            toggle.isChecked = ConfigManager.uidFilterEnabled
+            toggle.isEnabled = false
+            toggle.setOnPreferenceChangeListener { _, value ->
+                if (uidChanging) return@setOnPreferenceChangeListener false
+                val enabled = value as Boolean
+                uidChanging = true
+                toggle.isEnabled = false
+                toggle.isChecked = enabled
+                toggle.summary = if (enabled) "⏳ 正在开启 UID 过滤" else "⏳ 正在关闭 UID 过滤"
+                lifecycleScope.launch {
+                    val success = try {
+                        withContext(Dispatchers.IO) {
+                            check(ServiceClient.serviceVersionName == BuildConfig.VERSION_NAME)
+                            ConfigManager.uidFilterEnabled = enabled
+                            check(JsonConfig.parse(ServiceClient.config).let {
+                                (it.uidFilterEnabled && it.uidFilterRevision == 3) == enabled
+                            })
+                            var complete = false
+                            for (attempt in 0 until 300) {
+                                val status = ServiceClient.uidFilterStatus
+                                if ((enabled && status.startsWith("READY ")) || (!enabled && status == "OFF")) {
+                                    complete = true
+                                    break
+                                }
+                                if (status.startsWith("ERROR")) return@withContext false
+                                delay(100)
+                            }
+                            if (complete) ServiceClient.restartUidFilterTargets()
+                            complete
+                        }
+                    } catch (e: kotlinx.coroutines.CancellationException) {
+                        throw e
+                    } catch (_: Exception) {
+                        false
+                    }
+                    uidChanging = false
+                    toggle.isChecked = ConfigManager.uidFilterEnabled
+                    toggle.isEnabled = ServiceClient.serviceVersionName == BuildConfig.VERSION_NAME
+                    toggle.summary = if (success) UidFilterStatus.summary(runCatching { ServiceClient.uidFilterStatus }.getOrDefault("UNAVAILABLE"))
+                        else "⚠️ 操作未完成，请重试"
+                }
+                false
+            }
+        }
+
         private fun configureDataIsolation() {
             findPreference<Preference>("dataIsolation")?.let {
                 it.isEnabled = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R
@@ -302,6 +409,9 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), PreferenceFragmen
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             preferenceManager.preferenceDataStore = SettingsPreferenceDataStore()
             setPreferencesFromResource(R.xml.settings, rootKey)
+
+            configureUidFilter()
+            configureInputMethodPreset()
 
             findPreference<ListPreference>("language")?.let {
                 val userLocale = getLocale()
@@ -517,6 +627,29 @@ class SettingsFragment : Fragment(R.layout.fragment_settings), PreferenceFragmen
         override fun onResume() {
             super.onResume()
             configureDataIsolation()
+            uidStatusJob?.cancel()
+            uidStatusJob = viewLifecycleOwner.lifecycleScope.launch {
+                while (isActive) {
+                    val toggle = findPreference<SwitchPreferenceCompat>("uidFilterSwitch")
+                    val status = withContext(Dispatchers.IO) {
+                        runCatching {
+                            if (ServiceClient.serviceVersionName == BuildConfig.VERSION_NAME) ServiceClient.uidFilterStatus else null
+                        }.getOrNull()
+                    }
+                    if (!uidChanging && toggle != null) {
+                        toggle.isEnabled = status != null
+                        if (status != null) toggle.isChecked = ConfigManager.uidFilterEnabled
+                        toggle.summary = status?.let(UidFilterStatus::summary) ?: "⚠️ 后端未连接或版本不匹配"
+                    }
+                    delay(1000)
+                }
+            }
+        }
+
+        override fun onPause() {
+            uidStatusJob?.cancel()
+            uidStatusJob = null
+            super.onPause()
         }
     }
 }

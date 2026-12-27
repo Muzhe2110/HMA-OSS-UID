@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Archivo de copia de seguridad dañado</string>
     <string name="home_export_failed">Fallo al exportar</string>
     <string name="home_exported">Configuración exportada</string>
-    <string name="home_new_update">Nueva actualización disponible: %s</string>
-    <string name="home_update">Actualización: %s</string>
     <string name="home_migrate_data_fix_button">Corregir el problema</string>
     <string name="home_migrate_data">Migrar datos</string>
     <string name="home_migrate_data_summary">También se le pedirá que desinstale HMA/HMAL en ambas opciones. ¿Desea migrar los datos antiguos?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Icono de la app</string>
     <string name="settings_disable_hooks">Desactivar funciones</string>
     <string name="settings_disable_hooks_summary">Puede desactivar algunas de las funciones cuando entran en conflicto con otros módulos</string>
-    <string name="settings_enable_internet">Habilitar conexión a Internet</string>
-    <string name="settings_enable_internet_summary">Esta aplicación perderá toda la funcionalidad relacionada con Internet cuando deshabilite esta opción.</string>
     <string name="settings_default_config">Configuración de aplicaciones nuevas</string>
     <string name="settings_default_config_summary">Esto aplicará la configuración definida a todas las aplicaciones nuevas, pero mantendrá la configuración actual para nuevas aplicaciones si aplicaste algo antes.</string>
     <string name="settings_language">Idioma</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Forzar limpiar entorno de ejecución (root)</string>
     <string name="settings_force_clean_env_summary">Solo si el servicio del sistema no se inicia; de lo contrario, debe hacer clic en la opción anterior.</string>
     <string name="settings_force_clean_env_toast_successful">Entorno de ejecución limpiado</string>
-    <string name="settings_update">Actualización</string>
-    <string name="settings_disable_update">Desactivar notificaciones de actualización</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

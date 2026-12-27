@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Файл резервної копії пошкоджено</string>
     <string name="home_export_failed">Не вдалося експортувати</string>
     <string name="home_exported">Створено файл із налаштуваннями модуля</string>
-    <string name="home_new_update">Доступне нове оновлення: %s</string>
-    <string name="home_update">Оновити: %s</string>
     <string name="home_migrate_data_fix_button">Fix the issue</string>
     <string name="home_migrate_data">Migrate data</string>
     <string name="home_migrate_data_summary">You will also be prompted to uninstall HMA/HMAL in both options. Do you want to migrate the old data?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Іконка лаунчера</string>
     <string name="settings_disable_hooks">Disable functions</string>
     <string name="settings_disable_hooks_summary">You can disable some of the functions when they conflict with other modules</string>
-    <string name="settings_enable_internet">Увімкнути підключення до Інтернету</string>
-    <string name="settings_enable_internet_summary">Цей додаток втратить усі пов\'язані з Інтернетом функції, коли ви відключите цю опцію.</string>
     <string name="settings_default_config">App config for new apps</string>
     <string name="settings_default_config_summary">This will apply the defined config to all of new apps but will keep the existing configuration for new apps if you applied something before.</string>
     <string name="settings_language">Мова</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Примусово очистити середовище виконання (root)</string>
     <string name="settings_force_clean_env_summary">Лише якщо не вдається запустити системну службу, інакше вам слід натиснути вищезазначену опцію.</string>
     <string name="settings_force_clean_env_toast_successful">Середовище виконання очищено</string>
-    <string name="settings_update">Оновлення</string>
-    <string name="settings_disable_update">Вимкнути сповіщення про оновлення</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

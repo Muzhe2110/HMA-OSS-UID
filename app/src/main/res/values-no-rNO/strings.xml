@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Backup file was damaged</string>
     <string name="home_export_failed">Export failed</string>
     <string name="home_exported">Backed up config</string>
-    <string name="home_new_update">New update available: %s</string>
-    <string name="home_update">Update: %s</string>
     <string name="home_migrate_data_fix_button">Fix the issue</string>
     <string name="home_migrate_data">Migrate data</string>
     <string name="home_migrate_data_summary">You will also be prompted to uninstall HMA/HMAL in both options. Do you want to migrate the old data?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Launcher icon</string>
     <string name="settings_disable_hooks">Disable functions</string>
     <string name="settings_disable_hooks_summary">You can disable some of the functions when they conflict with other modules</string>
-    <string name="settings_enable_internet">Enable Internet connection</string>
-    <string name="settings_enable_internet_summary">This app will lose all of Internet-related functionality when you disabled this option.</string>
     <string name="settings_default_config">App config for new apps</string>
     <string name="settings_default_config_summary">This will apply the defined config to all of new apps but will keep the existing configuration for new apps if you applied something before.</string>
     <string name="settings_language">Language</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Force clean runtime environment (root)</string>
     <string name="settings_force_clean_env_summary">Only if system service fails to start, otherwise you should click the above option.</string>
     <string name="settings_force_clean_env_toast_successful">Runtime environment cleaned</string>
-    <string name="settings_update">Update</string>
-    <string name="settings_disable_update">Disable update notification</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

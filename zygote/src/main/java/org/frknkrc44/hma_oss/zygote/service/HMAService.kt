@@ -2,6 +2,7 @@ package org.frknkrc44.hma_oss.zygote.service
 
 import android.annotation.SuppressLint
 import android.content.Intent
+import android.content.ComponentName
 import android.content.pm.ApplicationInfo
 import android.content.pm.IPackageManager
 import android.os.Build
@@ -27,10 +28,12 @@ import icu.nullptr.hidemyapplist.common.Utils.generateRandomString
 import icu.nullptr.hidemyapplist.common.Utils.getInstalledApplicationsCompat
 import icu.nullptr.hidemyapplist.common.Utils.getPackageInfoCompat
 import icu.nullptr.hidemyapplist.common.Utils.isSystemApp
+import icu.nullptr.hidemyapplist.common.app_presets.CustomROMPreset
 import icu.nullptr.hidemyapplist.common.settings_presets.BasePreset
 import icu.nullptr.hidemyapplist.common.settings_presets.InputMethodPreset
 import icu.nullptr.hidemyapplist.common.settings_presets.ReplacementItem
 import org.frknkrc44.hma_oss.common.BuildConfig
+import org.frknkrc44.hma_oss.zygote.hook.AWSImplHook
 import org.frknkrc44.hma_oss.zygote.hook.AccessibilityHook
 import org.frknkrc44.hma_oss.zygote.hook.AccountManagerHook
 import org.frknkrc44.hma_oss.zygote.hook.ActivityHook
@@ -64,6 +67,7 @@ import org.frknkrc44.hma_oss.zygote.util.Logcat.logWithLevel
 import org.frknkrc44.hma_oss.zygote.util.PackageManagerUtils.findApp
 import org.frknkrc44.hma_oss.zygote.util.PackageManagerUtils.getLaunchIntentForPackageAsUser
 import org.frknkrc44.hma_oss.zygote.util.PackageManagerUtils.isConflictingModuleInstalled
+import org.frknkrc44.hma_oss.zygote.util.PackageSettingsUtils.systemPackagesShouldNotHide
 import org.frknkrc44.hma_oss.zygote.util.ServiceUtils.binderLocalScope
 import org.frknkrc44.hma_oss.zygote.util.ServiceUtils.ensureFileIsRW
 import org.frknkrc44.hma_oss.zygote.util.ServiceUtils.findAndVerifyAppSignature
@@ -105,6 +109,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
 
     @Volatile
     private var writtenByManager = false
+
+    private val uidPublisher by lazy { UidPolicyPublisher(this, File(dataDir, "uid_scope")) }
 
     private val presetCacheLock = Any()
     private val configLock = Any()
@@ -170,6 +176,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
 
             appUid = findAndVerifyAppSignature(pms)
         }
+        if (managerWorkMode == Constants.MANAGER_WORK_MODE_OK) uidPublisher.schedule()
     }
 
     private fun searchDataDir() = try {
@@ -348,12 +355,13 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
 
         // this detection is fixed at QPR2 Beta6, thanks avira for finding this
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.CINNAMON_BUN ||
-            Build.VERSION.SDK_INT_FULL < Build.VERSION_CODES_FULL.CINNAMON_BUN_2) {
+            Build.VERSION.SDK_INT_FULL < 3_700_002 /* Android 17 QPR2 */) {
             frameworkHooks.add(PermissionManagerHook())
         }
 
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) {
             frameworkHooks.add(SyncManagerHook())
+            frameworkHooks.add(AWSImplHook())
         }
 
         for (hook in frameworkHooks) {
@@ -414,7 +422,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
         replacement: ReplacementItem,
     ): ReplacementItem? {
         fun byInstance(clazz: KClass<*>) =
-            frameworkHooks.first { clazz.isInstance(it) }
+            frameworkHooks.firstOrNull { clazz.isInstance(it) }
 
         return when (preset.name) {
             InputMethodPreset.NAME -> byInstance(ImmHook::class)
@@ -447,9 +455,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
                 val preset = SettingsPresets.instance.getPresetByName(presetName)
                 var replacement = preset?.getSpoofedValue(name)
                 if (replacement?.connectToHook == true) {
-                    val hookRepl = getConnectedHookResult(preset!!, caller, replacement)
-
-                    hookRepl?.let { replacement = hookRepl }
+                    replacement = getConnectedHookResult(preset!!, caller, replacement) ?: continue
                 }
                 if (replacement?.database == database) return replacement
             }
@@ -464,7 +470,9 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
     fun shouldHide(caller: String?, query: String?): Boolean {
         if (caller == null || query == null) return false
         if (caller == BuildConfig.APP_PACKAGE_NAME) return false
-        if (caller in Constants.packagesShouldNotHide || query in Constants.packagesShouldNotHide) return false
+        if (caller in Constants.packagesShouldNotHide ||
+            caller in systemPackagesShouldNotHide ||
+            query in Constants.packagesShouldNotHide) return false
         if (caller == query) return false
 
         val config = getConfig()
@@ -475,7 +483,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
 
     fun shouldHideMultiple(caller: String?, vararg queries: String?): Boolean {
         if (caller == null || queries.isEmpty()) return false
-        if (caller in Constants.packagesShouldNotHide) return false
+        if (caller in Constants.packagesShouldNotHide || caller in systemPackagesShouldNotHide) return false
         if (caller == BuildConfig.APP_PACKAGE_NAME) return false
 
         val config = getConfig()
@@ -498,6 +506,23 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
         appConfig: JsonConfig.AppConfig,
         config: JsonConfig,
     ): Boolean {
+        val hidden = shouldHideByRules(caller, query, appConfig, config)
+        if (!hidden || InputMethodPreset.NAME !in appConfig.applySettingsPresets) return hidden
+        // The substituted IME must remain visible through package and UID queries. Reuse the
+        // same setting precedence as the input-method hook, including per-app overrides.
+        val selected = runCatching {
+            getSpoofedSetting(caller, Settings.Secure.DEFAULT_INPUT_METHOD, Constants.SETTINGS_SECURE)?.value
+                ?.let(ComponentName::unflattenFromString)?.packageName
+        }.getOrNull()
+        return selected != query
+    }
+
+    private fun shouldHideByRules(
+        caller: String,
+        query: String,
+        appConfig: JsonConfig.AppConfig,
+        config: JsonConfig,
+    ): Boolean {
         if (query in appConfig.extraAppList) return !appConfig.useWhitelist
         if (query in appConfig.extraOppositeAppList) return appConfig.useWhitelist
 
@@ -508,6 +533,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
                 return !appConfig.useWhitelist && !isAppInGMSIgnoredPackages(caller, query)
             }
         }
+
+        if (isProtectedSystemPackage(appConfig, query)) return false
 
         if (query !in config.ignoredPackagesForPresets) {
             val presetContainsPackage = appConfig.applyPresets.any { presetName ->
@@ -530,7 +557,9 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
     fun shouldHideActivityLaunch(caller: String?, query: String?): Boolean {
         if (caller == null || query == null) return false
         if (caller == BuildConfig.APP_PACKAGE_NAME) return false
-        if (caller in Constants.packagesShouldNotHide || query in Constants.packagesShouldNotHide) return false
+        if (caller in Constants.packagesShouldNotHide ||
+            caller in systemPackagesShouldNotHide ||
+            query in Constants.packagesShouldNotHide) return false
         if (caller == query) return false
 
         val config = getConfig()
@@ -541,6 +570,12 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
         } else {
             !config.disableActivityLaunchProtection
         }
+    }
+
+    private fun isProtectedSystemPackage(appConfig: JsonConfig.AppConfig, query: String): Boolean {
+        return query in systemPackagesShouldNotHide &&
+                !(CustomROMPreset.NAME in appConfig.applyPresets &&
+                        AppPresets.instance.containsPackage(CustomROMPreset.NAME, query))
     }
 
     fun shouldHideInstallationSource(caller: String?, query: String?, callingUser: Int): Int {
@@ -611,6 +646,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
 
         writeFilterCount(true)
 
+        uidPublisher.schedule()
+
         writtenByManager = false
     }
 
@@ -637,6 +674,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
             dataHolder.clearUidCache()
 
             config.set(newConfig)
+            if (!newConfig.uidFilterEnabled || newConfig.uidFilterRevision != 3) uidPublisher.disableImmediately()
 
             // remove filter counts for apps if they are not in config
             dataHolder.removeFilterCountsNotIn(newConfig.scope.keys)
@@ -702,7 +740,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
                             extras?.getBoolean(Intent.EXTRA_REPLACING) != true &&
                             !cache.scope.containsKey(packageName)) {
                             config.set(cache.copy(scope = LinkedHashMap(cache.scope).apply {
-                                put(packageName, cache.defaultConfig!!)
+                                put(packageName, cache.defaultConfig!!.deepCopy())
                             }))
 
                             true
@@ -757,6 +795,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
                 }
             }
         }
+        frameworkHooks.filterIsInstance<ImmHook>().forEach { it.invalidateSelectionCache() }
+        uidPublisher.schedule()
     }
 
     override fun getPackagesForPreset(presetName: String) =
@@ -832,6 +872,7 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
             ensureFileIsRW(presetCacheFileNew, true)
             presetCacheFileNew.writeText(dataHolder.presetCache.toString())
             logD(TAG) { "Preset cache synced" }
+            uidPublisher.schedule()
         } catch (cause: Throwable) {
             logE(TAG, cause) { "Failed to write into preset cache file" }
         }
@@ -852,8 +893,8 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
     override fun getLoadedHooks(): Array<String> {
         val hookList = mutableListOf<String>()
 
-        for ((className, hookElements) in hooker.hooks) {
-            for ((_, methodName, argumentCount) in hookElements) {
+        for ([className, hookElements] in hooker.hooks) {
+            for ([_, methodName, argumentCount] in hookElements) {
                 hookList.add(JsonConfig.HookItem(className, methodName, argumentCount).toString())
             }
         }
@@ -959,7 +1000,21 @@ class HMAService(val pms: IPackageManager, val pmn: Any?) : IHMAService.Stub() {
         }
 
         logI(TAG) { "Config loaded" }
+        if (managerWorkMode == Constants.MANAGER_WORK_MODE_OK) uidPublisher.schedule()
     }
 
     override fun getUserProfiles() = binderLocalScope { UserManagerUtils.userIds }
+
+    override fun getUidFilterStatus() = uidPublisher.status
+
+    override fun restartUidFilterTargets(): Int = uidPublisher.restartTargets()
+
+    fun isUidFilterEligiblePackage(packageName: String): Boolean =
+        managerWorkMode == Constants.MANAGER_WORK_MODE_OK &&
+                this::dataDir.isInitialized &&
+                packageName in uidPublisher.eligiblePackageSet
+
+    override fun getUidFilterEligiblePackages(): Array<String> = uidPublisher.getEligiblePackages()
+
+    override fun diagnoseUidFilterForPackage(packageName: String): String = uidPublisher.diagnosePackage(packageName)
 }

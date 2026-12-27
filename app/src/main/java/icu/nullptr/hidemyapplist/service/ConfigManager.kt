@@ -62,6 +62,21 @@ object ConfigManager {
             config.detailLog = value
         }
 
+    var inputMethodPresetComponent: String?
+        get() = config.inputMethodPresetComponent
+        set(value) {
+            config.inputMethodPresetComponent = value
+            saveConfig()
+        }
+
+    var uidFilterEnabled: Boolean
+        get() = config.uidFilterEnabled && config.uidFilterRevision == 3
+        set(value) {
+            config.uidFilterRevision = 3
+            config.uidFilterEnabled = value
+            saveConfig()
+        }
+
     var errorOnlyLog: Boolean
         get() = config.errorOnlyLog
         set(value) {
@@ -114,6 +129,13 @@ object ConfigManager {
         get() = config.defaultConfig
         set(value) {
             config.defaultConfig = value
+            saveConfig()
+        }
+
+    var defaultConfigUidFilterOptOut: Boolean
+        get() = config.defaultConfigUidFilterOptOut
+        set(value) {
+            config.defaultConfigUidFilterOptOut = value
             saveConfig()
         }
 

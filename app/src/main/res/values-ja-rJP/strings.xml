@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">バックアップファイルが破損しています</string>
     <string name="home_export_failed">エクスポートできませんでした</string>
     <string name="home_exported">設定をバックアップしました</string>
-    <string name="home_new_update">利用可能なアップデート: %s</string>
-    <string name="home_update">アップデート: %s</string>
     <string name="home_migrate_data_fix_button">問題を修正</string>
     <string name="home_migrate_data">データの移行</string>
     <string name="home_migrate_data_summary">どちらのオプションでも HMA/HMAL をアンインストールするように求められます。古いデータを移行しますか？</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">ランチャーアイコン</string>
     <string name="settings_disable_hooks">機能を無効化</string>
     <string name="settings_disable_hooks_summary">他のモジュールと競合する場合、一部の機能を無効にすることができます</string>
-    <string name="settings_enable_internet">インターネット接続を有効化</string>
-    <string name="settings_enable_internet_summary">このオプションを無効にすると、このアプリはインターネット関連の機能をすべて失います。</string>
     <string name="settings_default_config">新規アプリへの設定</string>
     <string name="settings_default_config_summary">これにより、定義された設定がすべての新しいアプリに適用されますが、以前に何らかの設定を適用していた場合は、新しいアプリでも既存の設定が維持されます。</string>
     <string name="settings_language">言語</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">クリーンな実行環境を強制する (root)</string>
     <string name="settings_force_clean_env_summary">システムサービスの開始に失敗した場合のみ、それ以外の場合は上記のオプションをクリックする必要があります。</string>
     <string name="settings_force_clean_env_toast_successful">実行環境がクリーンアップされました</string>
-    <string name="settings_update">アップデート</string>
-    <string name="settings_disable_update">アップデートの通知を無効化</string>
     <!-- Logging -->
     <string name="settings_logging">ログ記録</string>
     <string name="settings_logging_level">ログレベル</string>

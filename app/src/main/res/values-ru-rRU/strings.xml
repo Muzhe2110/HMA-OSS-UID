@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">Экспортированный файл был повреждён</string>
     <string name="home_export_failed">Ошибка экспорта</string>
     <string name="home_exported">Создан файл с настройками модуля</string>
-    <string name="home_new_update">Доступно новое обновление: %s</string>
-    <string name="home_update">Обновить: %s</string>
     <string name="home_migrate_data_fix_button">Fix the issue</string>
     <string name="home_migrate_data">Migrate data</string>
     <string name="home_migrate_data_summary">You will also be prompted to uninstall HMA/HMAL in both options. Do you want to migrate the old data?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">Значок запуска</string>
     <string name="settings_disable_hooks">Disable functions</string>
     <string name="settings_disable_hooks_summary">You can disable some of the functions when they conflict with other modules</string>
-    <string name="settings_enable_internet">Активировать интернет соединения</string>
-    <string name="settings_enable_internet_summary">Отключив эту опцию, вы потеряете все функции, связанные с доступом в интернет.</string>
     <string name="settings_default_config">App config for new apps</string>
     <string name="settings_default_config_summary">This will apply the defined config to all of new apps but will keep the existing configuration for new apps if you applied something before.</string>
     <string name="settings_language">Язык</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">Принудительно очистить среду выполнения (root)</string>
     <string name="settings_force_clean_env_summary">Только если не удается запустить системную службу, в противном случае вам следует нажать на опцию выше.</string>
     <string name="settings_force_clean_env_toast_successful">Среда выполнения очищена успешно</string>
-    <string name="settings_update">Обновления</string>
-    <string name="settings_disable_update">Отключить уведомления об обновлениях</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

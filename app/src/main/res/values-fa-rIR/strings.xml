@@ -46,8 +46,6 @@
     <string name="home_import_file_damaged">فایل پشتیبان آسیب دیده است</string>
     <string name="home_export_failed">خروجی‌گیری ناموفق بود</string>
     <string name="home_exported">پیکربندی پشتیبان گیری شده</string>
-    <string name="home_new_update">بروزرسانی جدید در دسترس است: %s</string>
-    <string name="home_update">به روزرسانی: %s</string>
     <string name="home_migrate_data_fix_button">Fix the issue</string>
     <string name="home_migrate_data">Migrate data</string>
     <string name="home_migrate_data_summary">You will also be prompted to uninstall HMA/HMAL in both options. Do you want to migrate the old data?</string>
@@ -180,8 +178,6 @@
     <string name="settings_launcher_icon">آیکون راه انداز</string>
     <string name="settings_disable_hooks">غیرفعال سازی عملکرد ها</string>
     <string name="settings_disable_hooks_summary">می‌توانید برخی از عملکرد ها را در صورت تداخل با سایر ماژول‌ها غیرفعال کنید</string>
-    <string name="settings_enable_internet">فعال سازی اتصال اینترنت</string>
-    <string name="settings_enable_internet_summary">وقتی این گزینه را غیرفعال کنید، این برنامه تمام عملکردهای مرتبط با اینترنت را از دست خواهد داد.</string>
     <string name="settings_default_config">پیکربندی برنامه برای برنامه های جدید</string>
     <string name="settings_default_config_summary">این کار، تنظیمات تعریف‌شده را برای تمام برنامه‌های جدید اعمال می‌کند اما اگر قبلاً تنظیماتی را اعمال کرده‌اید تنظیمات قبلی برای برنامه‌های جدید حفظ می‌شود.</string>
     <string name="settings_language">زبان</string>
@@ -200,8 +196,6 @@
     <string name="settings_force_clean_env">پاکسازی اجباری محیط اجرایی (با دسترسی روت)</string>
     <string name="settings_force_clean_env_summary">فقط در صورتی که سرویس سیستم شروع به کار نکند، در غیر این صورت باید روی گزینه بالا کلیک کنید.</string>
     <string name="settings_force_clean_env_toast_successful">محیط اجرایی پاکسازی شد</string>
-    <string name="settings_update">به روزرسانی</string>
-    <string name="settings_disable_update">غیرفعال کردن اعلان به‌روزرسانی</string>
     <!-- Logging -->
     <string name="settings_logging">Logging</string>
     <string name="settings_logging_level">Logging level</string>

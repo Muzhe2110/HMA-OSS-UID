@@ -2,9 +2,9 @@ package org.frknkrc44.hma_oss.zygote.util
 
 object ZygoteConstants {
     const val SYSTEM_SERVER_CLASS = "com.android.server.SystemServer"
-    const val COMPUTER_CLASS = "com.android.server.pm.Computer"
     const val COMPUTER_ENGINE_CLASS = "com.android.server.pm.ComputerEngine"
     const val PACKAGE_MANAGER_SERVICE_CLASS = "com.android.server.pm.PackageManagerService"
+    const val IPACKAGE_MANAGER_BASE_CLASS = "com.android.server.pm.IPackageManagerBase"
     const val PMS_COMPUTER_TRACKER_CLASS = $$"com.android.server.pm.PackageManagerService$ComputerTracker"
     const val PMS_COMPUTER_ENGINE_CLASS = $$"com.android.server.pm.PackageManagerService$ComputerEngine"
     const val PMS_IPACKAGE_MANAGER_IMPL_CLASS = $$"com.android.server.pm.PackageManagerService$IPackageManagerImpl"
@@ -36,6 +36,7 @@ object ZygoteConstants {
     const val SYNC_MANAGER_CLASS = "com.android.server.content.SyncManager"
     const val PACKAGE_INSTALLER_SERVICE_CLASS = "com.android.server.pm.PackageInstallerService"
     const val INSTALLER_CLASS = "com.android.server.pm.Installer"
+    const val APP_WIDGET_SERVICE_IMPL_CLASS = "com.android.server.appwidget.AppWidgetServiceImpl"
 
     const val CONSTRUCTOR_METHOD_NAME = "<init>"
 

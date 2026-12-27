@@ -15,13 +15,7 @@ import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
 import androidx.transition.AutoTransition
 import androidx.transition.TransitionManager
-import coil3.load
-import coil3.request.crossfade
-import coil3.request.placeholder
-import coil3.request.transformations
-import coil3.transform.CircleCropTransformation
 import dev.androidbroadcast.vbpd.viewBinding
-import icu.nullptr.hidemyapplist.common.Constants
 import icu.nullptr.hidemyapplist.data.AppConstants.allAppIcons
 import icu.nullptr.hidemyapplist.service.PrefManager
 import icu.nullptr.hidemyapplist.ui.util.AccessibilityUtils
@@ -68,7 +62,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
             )
 
             appName.setText(R.string.app_name)
-            appVersion.text = BuildConfig.APP_VERSION_NAME
+            appVersion.text = getString(R.string.about_version_name)
 
             if (PrefManager.systemWallpaper) {
                 linkGithub.background.alpha = 0xAA
@@ -123,7 +117,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
 
         // HMA-OSS devs
         with(binding.listHmaOss) {
-            addDevItem(this, R.drawable.cont_fk, "frknkrc44", "HMA-OSS Developer", "https://github.com/frknkrc44", "https://github.com/sponsors/frknkrc44")
+            addDevItem(this, R.drawable.cont_fk, "frknkrc44", "HMA-OSS Developer", "https://github.com/frknkrc44")
             addDevItem(this, R.drawable.cont_oukaromf, "OukaroMF", "HMA-OSS Alt Icon Designer", "https://github.com/OukaroMF")
             addDevItem(this, R.drawable.cont_chunqiu, "longze", "HMA-OSS Contributor")
             addDevItem(this, R.drawable.cont_zaptyp, "Silvarkyy", "HMA-OSS Contributor", "https://github.com/Zaptyp")
@@ -161,7 +155,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
         }
     }
 
-    fun addDevItem(layout: LinearLayout, @DrawableRes avatarResId: Int, name: String, desc: String, url: String? = null, donateUrl: String? = null) {
+    fun addDevItem(layout: LinearLayout, @DrawableRes avatarResId: Int, name: String, desc: String, url: String? = null) {
         val newLayout = FragmentAboutListItemBinding.inflate(layoutInflater)
 
         newLayout.aboutPersonIcon.setImageDrawable(RoundedBitmapDrawableFactory.create(
@@ -173,13 +167,6 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
 
         url?.let {
             with(newLayout.aboutInfo) {
-                isVisible = true
-                setOnClickUrl(this, it)
-            }
-        }
-
-        donateUrl?.let {
-            with(newLayout.aboutDonate) {
                 isVisible = true
                 setOnClickUrl(this, it)
             }
@@ -203,18 +190,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
     fun addTranslatorItem(layout: LinearLayout, avatarUrl: String, name: String) {
         val newLayout = FragmentAboutListItemBinding.inflate(layoutInflater)
 
-        if (PrefManager.enableInternet == Constants.ENABLE_INTERNET_ON) {
-            newLayout.aboutPersonIcon.load(
-                avatarUrl,
-                builder = {
-                    crossfade(true)
-                    placeholder(R.drawable.outline_info_24)
-                    transformations(CircleCropTransformation())
-                }
-            )
-        } else {
-            newLayout.aboutPersonIcon.isVisible = false
-        }
+        newLayout.aboutPersonIcon.isVisible = false
 
         newLayout.text1.text = name
         newLayout.text2.visibility = View.GONE
