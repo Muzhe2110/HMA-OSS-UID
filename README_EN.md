@@ -64,8 +64,10 @@ https://github.com/frknkrc44/HMA-OSS/wiki
 ## Credits
 
 - [frknkrc44](https://github.com/frknkrc44) — HMA-OSS author
+- [longze777](https://github.com/longze777) — author of [UID-](https://github.com/longze777/UID-), source of the native UID filtering component
 - [Moderate-Qi](https://github.com/Moderate-Qi) — UID filtering integration
-- See [CREDITS.md](CREDITS.md) for all other contributors and third-party notices.
+- Upstream design references — UID hiding provenance, see [NOTICE.md](NOTICE.md)
+- See [CREDITS.md](CREDITS.md) and [NOTICE.md](NOTICE.md) for all other contributors and third-party notices.
 
 ## License
 

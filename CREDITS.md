@@ -1,4 +1,4 @@
-## Credits
+# Credits
 
 - [DoNotTryAccessibility](https://github.com/Nitsuya/DoNotTryAccessibility) - settings and accessibility hiding code
 - [SettingsFirewall](https://github.com/canyie/SettingsFirewall) - settings replacement idea
@@ -10,6 +10,7 @@
 - [ReZygisk](https://github.com/PerformanC/ReZygisk) - status update scripts
 - All translators
 - All root community
-- You (if you are not a robot 🤖)
-
-### !!! Note that this MD file isn't allowed to translate !!!
+- Project users and contributors
+- [longze777/UID-](https://github.com/longze777/UID-) — upstream UID native component (Apache-2.0)
+- [Moderate-Qi](https://github.com/Moderate-Qi) — direct upstream; UID integration, manager migration and documentation
+- Upstream design references — UID hiding provenance, see NOTICE.md

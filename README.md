@@ -59,8 +59,10 @@
 ## 致谢
 
 - **frknkrc44** — HMA-OSS 原作者
-- **Moderate-Qi** — UID 过滤功能作者
-- 其他贡献者与第三方版权记录见 [CREDITS.md](CREDITS.md)
+- **longze777** — [UID-](https://github.com/longze777/UID-) 作者，UID 过滤原生组件来源
+- **Moderate-Qi** — UID 过滤集成
+- 上游思路参考 — UID 隐藏相关实现思路来源见 [NOTICE.md](NOTICE.md)
+- 其他贡献者与第三方版权记录见 [CREDITS.md](CREDITS.md)、[NOTICE.md](NOTICE.md)
 
 ## 许可证
 
