@@ -23,6 +23,7 @@ body:
       description: 选择实际使用的版本；其他版本请选「其他」并写明完整版本名。/ Select the version you use; choose "Other" and state the exact version below.
       multiple: false
       options:
+        - 7.7
         - 7.6.1
         - 7.6
         - 7.5
@@ -34,7 +35,7 @@ body:
     attributes:
       label: 完整版本名/Full version name
       description: 以模块或管理器显示为准。/ Copy the exact version shown in the module or manager.
-      placeholder: HMA-OSS UID-7.6.1(future-085b9a09)
+      placeholder: HMA-OSS UID-7.7(future-d841bca6)
     validations:
       required: true
   - type: textarea
