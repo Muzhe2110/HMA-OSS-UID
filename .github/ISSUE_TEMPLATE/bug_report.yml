@@ -1,87 +1,88 @@
 name: Bug report/反馈 Bug
-description: Report errors or unexpected behavior./反馈错误或异常行为。
-labels: [bug]
+description: Report errors or unexpected behavior. Logs are required./反馈错误或异常行为，必须提供日志。
 title: "[Bug] "
+labels: [bug]
 body:
   - type: markdown
     attributes:
       value: |
-        Thanks for reporting issues of HMA-OSS!
+        **请先阅读 / Please read first**
 
-        To prevent spam, please fill in the title after "[Bug]".
+        - 请从 [Releases](https://github.com/Muzhe2110/HMA-OSS-UID/releases) 确认所用版本，并在下方如实填写版本号。
+        - 使用问题请上传从管理器导出的日志压缩包；激活或刷入问题请上传 [bugreport](https://developer.android.com/studio/debug/bug-report)。
+        - **未提供日志、版本号不实或未按要求填写的议题将被直接关闭，不另行提醒。**
+        - 标题请写在 `[Bug] ` 之后并简要描述问题；标题留空或灌水将被关闭并锁定。
 
-        To make it easier for us to help you please enter detailed information below.
-        
-        感谢给 HMA-OSS 汇报问题！
-        为了使我们更好地帮助你，请提供以下信息。
-        为了防止重复汇报与垃圾信息，标题请务必使用英文，在“[Bug]”之后填写内容。
-  - type: textarea
-    attributes:
-      label: Steps to reproduce/复现步骤
-      placeholder: |
-        1. 
-        2. 
-        3. 
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Expected behaviour/预期行为
-      placeholder: Tell us what should happen/正常情况下应该发生什么
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Actual behaviour/实际行为
-      placeholder: Tell us what happens instead/实际上发生了什么
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Xposed Module List/Xposed 模块列表
-      render: Shell
-    validations:
-      required: true
-  - type: textarea
-    attributes:
-      label: Magisk Module List/Magisk 模块列表
-      render: Shell
-    validations:
-      required: true
-  - type: input
-    attributes:
-      label: HMA-OSS version/HMA-OSS 版本
-      description:  Please check [Actions](https://github.com/frknkrc44/HMA-OSS/actions/workflows/main.yml) for the latest CI debug build. Don't just type "latest". Specify actual version (**MUST** contains `.rXXX.XXX-debug`), otherwise your issue will be closed./请前往 [Actions](https://github.com/frknkrc44/HMA-OSS/actions/workflows/main.yml) 获取最新的 CI debug 版本。不要直接填用“最新版”。版本号**必须**包含 `·rXXX.XXX-debug`，否则 issue 会被自动关闭。
-      placeholder: V_._._(-Beta).r___._______-debug
-    validations:
-      required: true
-  - type: input
-    attributes:
-      label: Android version/Android 版本
-    validations:
-      required: true
-  - type: input
-    attributes:
-      label: Magisk version/Magisk 版本
-    validations:
-      required: true
+        Please confirm your version from [Releases](https://github.com/Muzhe2110/HMA-OSS-UID/releases) and fill it in below.
+        Attach the log zip exported from the manager, or a bugreport for activation/flash issues.
+        **Issues without logs, with an inaccurate version, or not following this form will be closed without further notice.**
   - type: dropdown
-    id: latest
+    id: version
     attributes:
-      label: Version requirement/版本要求
-      description: Select the version being used for feedback./选择反馈时正使用的版本。
+      label: 模块版本/Module version
+      description: 选择实际使用的版本；其他版本请选「其他」并写明完整版本名。/ Select the version you use; choose "Other" and state the exact version below.
       multiple: false
       options:
-        - Latest CI debug build/最新 CI debug 构建
-        - Version required by the developer/开发者要求的版本
-        - Public release/beta version/公开发布/测试版
-        - Other/其他
+        - 7.6.1
+        - 7.6
+        - 7.5
+        - 其他/Other（请注明具体版本）
+    validations:
+      required: true
+  - type: input
+    id: version_detail
+    attributes:
+      label: 完整版本名/Full version name
+      description: 以模块或管理器显示为准。/ Copy the exact version shown in the module or manager.
+      placeholder: HMA-OSS UID-7.6.1(future-085b9a09)
     validations:
       required: true
   - type: textarea
     attributes:
-      label: Logs/日志
-      description: For usage issues, please provide the log zip saved from manager; for activation issues, please provide [bugreport](https://developer.android.com/studio/debug/bug-report). Without log, the issue will be closed. /使用问题请提供从管理器保存的日志压缩包；激活问题请提供 [bugreport](https://developer.android.google.cn/studio/debug/bug-report?hl=zh-cn) 日志。无日志提交会被关闭。
-      placeholder: Upload logs by clicking the bar on the bottom. /点击文本框底栏上传日志文件。
+      label: 复现步骤/Steps to reproduce
+      placeholder: |
+        1.
+        2.
+        3.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 预期行为/Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 实际行为/Actual behaviour
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Xposed 模块列表/Xposed Module List
+      render: Shell
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Magisk 模块列表/Magisk Module List
+      render: Shell
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Android 版本/Android version
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Root 管理器与 Zygisk 版本/Root manager and Zygisk
+      description: Magisk / KernelSU / APatch，以及 Zygisk Next 或 ReZygisk 的版本
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: 日志/Logs（必填）
+      description: 使用问题请上传从管理器保存的日志压缩包；激活或刷入问题请上传 bugreport。无日志不予处理。/ Upload the log zip from the manager, or a bugreport for activation/flash issues. Issues without logs will be closed.
+      placeholder: 点击文本框底栏上传日志文件/Upload logs via the bar below
     validations:
       required: true
