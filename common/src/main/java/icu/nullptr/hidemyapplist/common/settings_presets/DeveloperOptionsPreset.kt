@@ -39,6 +39,11 @@ class DeveloperOptionsPreset : BasePreset(NAME) {
             "verifier_verify_adb_installs",
             null,
         ),
+        ReplacementItem(
+            "debug_package", // oplus ROM leaks the package list via this secure setting
+            null,
+            Constants.SETTINGS_SECURE,
+        ),
         /*
         ReplacementItem(
             "debug.force_rtl",

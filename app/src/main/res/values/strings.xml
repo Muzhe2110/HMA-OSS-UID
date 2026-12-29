@@ -22,7 +22,7 @@
     <string name="uid_filter_fail_unavailable">Cannot enable UID filtering: backend unavailable or publish failed</string>
     <string name="uid_filter_default_global_off_hint">Saved default preference; enable global UID filtering in Settings to take effect</string>
     <string name="app_name" translatable="false">HMA-OSS UID</string>
-    <string name="about_version_name" translatable="false">HMA-OSS UID-7.6.1(future-085b9a09)</string>
+    <string name="about_version_name" translatable="false">HMA-OSS UID-7.7(future-d841bca6)</string>
     <string name="compiled_by" translatable="false">由 Sylvan Developers 编译</string>
 
     <string name="title_home">Home</string>

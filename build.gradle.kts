@@ -82,9 +82,9 @@ extra["targetSdkVer"] = targetSdkVer
 val minorSdkVer = 2
 extra["minorSdkVer"] = minorSdkVer
 
-val appVerCode = 7304683
+val appVerCode = 7304684
 extra["appVerCode"] = appVerCode
-val appVerName = "HMA-OSS-UID-7.6.1-future-085b9a09"
+val appVerName = "HMA-OSS-UID-7.7-future-d841bca6"
 extra["appVerName"] = appVerName
 
 /*

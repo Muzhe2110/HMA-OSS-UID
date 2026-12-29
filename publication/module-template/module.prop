@@ -1,7 +1,7 @@
 id=hma_oss_zygisk
 name=HMA-OSS UID
-version=HMA-OSS UID-7.6.1(future-085b9a09)
-versionCode=7304683
+version=HMA-OSS UID-7.7(future-d841bca6)
+versionCode=7304684
 minSdkVersion=29
 author=frknkrc44 & Moderate-Qi
 description=System service loaded by HMA; optional scoped ARM64 UID filtering
