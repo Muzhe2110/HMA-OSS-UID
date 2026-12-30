@@ -351,7 +351,11 @@ class HomeFragment : Fragment(R.layout.fragment_home) {
                     }
                     setStatusIcon(image)
 
-                    val versionNameSimple = getString(R.string.about_version_name)
+                    val versionNameSimple = if (isVersionMismatch) {
+                        "${ServiceClient.serviceVersionName} - ${BuildConfig.VERSION_NAME}"
+                    } else {
+                        ServiceClient.serviceVersionName
+                    }
                     moduleStatus.text =
                         getString(R.string.home_xposed_activated, versionNameSimple)
                     root.setOnLongClickListener {

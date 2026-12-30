@@ -62,7 +62,7 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
             )
 
             appName.setText(R.string.app_name)
-            appVersion.text = getString(R.string.about_version_name)
+            appVersion.text = BuildConfig.APP_VERSION_NAME
 
             if (PrefManager.systemWallpaper) {
                 linkGithub.background.alpha = 0xAA

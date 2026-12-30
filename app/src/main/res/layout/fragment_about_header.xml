@@ -87,13 +87,6 @@
             android:layout_height="wrap_content" />
 
         <androidx.appcompat.widget.AppCompatTextView
-            android:gravity="center"
-            android:text="@string/compiled_by"
-            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content" />
-
-        <androidx.appcompat.widget.AppCompatTextView
             android:layout_marginTop="@dimen/item_padding_vertical"
             android:text="@string/about_support"
             android:gravity="center"
